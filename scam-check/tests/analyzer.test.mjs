@@ -68,6 +68,8 @@ test("UPI IDs: brand names and help-desk names are flagged, plain ones are not",
   assert.deepEqual(plain.flags, []);
   assert.equal(plain.app, "okaxis");
   assert.deepEqual(Analyzer.extract("mail me at ravi@gmail.com").upiIds, []);
+  // A UPI ID at the end of a sentence keeps its full stop out.
+  assert.deepEqual(Analyzer.extract("Send Rs 10 to hdfc.kyc.help@ybl. Thanks").upiIds.map((upi) => upi.id), ["hdfc.kyc.help@ybl"]);
 });
 
 test("phone numbers: Indian ones are plain, foreign ones are named", () => {

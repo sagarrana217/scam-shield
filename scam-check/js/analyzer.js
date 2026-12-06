@@ -153,7 +153,7 @@ export class Analyzer {
   static extract(text) {
     const emails = Analyzer.unique(text.match(/[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+\b/gi) || []).map((email) => email.toLowerCase());
     const upiIds = [];
-    for (const match of text.matchAll(/(?<![a-z0-9._%+-])([a-z0-9][a-z0-9._-]{1,60})@([a-z][a-z0-9]{1,30})(?![a-z0-9.@-])/gi)) {
+    for (const match of text.matchAll(/(?<![a-z0-9._%+-])([a-z0-9][a-z0-9._-]{1,60})@([a-z][a-z0-9]{1,30})(?![a-z0-9@-]|\.[a-z0-9])/gi)) {
       const id = match[0].toLowerCase();
       if (!upiIds.some((upi) => upi.id === id)) {
         upiIds.push(Analyzer.inspectUpi(id, match[1].toLowerCase(), match[2].toLowerCase()));
