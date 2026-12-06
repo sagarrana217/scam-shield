@@ -1,5 +1,8 @@
 # Scam Shield: demo video script (under 2 minutes)
 
+The rendered footage and the narration timed to it are in `video/` (`render.py`, `NARRATION.md`).
+The table below is the original plan for recording it live.
+
 The rules say the video must show the project running in a browser and must have **you
 explaining it in your own voice** (no AI or text-to-speech narration). It must be under
 2 minutes, public on YouTube, and contain no copyrighted music or third-party
