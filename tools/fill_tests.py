@@ -173,8 +173,7 @@ test("the reporting guide lists official channels", AgentifiedSiteTest.testRepor
 test("the bridge shares the two reads with every site", AgentifiedSiteTest.testBridgeSharesTheReads);
 test("the example buttons check a message", AgentifiedSiteTest.testExampleButtons);
 '''
-    open('scam-check/tests/agentified.test.mjs', 'w', encoding='utf-8', newline='
-').write(t)
+    open('scam-check/tests/agentified.test.mjs', 'w', encoding='utf-8', newline='\n').write(t)
 
 if site == 'scam-recovery':
     rep('''// TODO: set these for the site.
@@ -442,5 +441,4 @@ test("fill_complaint_notes fills only the given fields", AgentifiedSiteTest.test
 test("the playbook read matches the page and the bridge", AgentifiedSiteTest.testPlaybookReadAndBridge);
 test("the page's own form builds the plan", AgentifiedSiteTest.testPageFormBuildsThePlan);
 // This one clears the case, so it runs last.''')
-    open('scam-recovery/tests/agentified.test.mjs', 'w', encoding='utf-8', newline='
-').write(t)
+    open('scam-recovery/tests/agentified.test.mjs', 'w', encoding='utf-8', newline='\n').write(t)
