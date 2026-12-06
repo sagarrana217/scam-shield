@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scam Check - is this message a scam?</title>
+  <meta name="description" content="Paste a suspicious SMS, WhatsApp or email message and see the red flags: fake bank links, UPI tricks, foreign numbers and pressure tactics. An open agentic website.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">
+        <img src="favicon.svg" alt="" width="36" height="36">
+        <span>Scam Check</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#checker">Check a message</a>
+        <a href="#report-guide">Where to report</a>
+        <a href="#assistant">Ask the assistant</a>
+        <a id="partner-link" href="#">Already scammed?</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Got a message that feels off?</h1>
+      <p class="lead">Paste it below. Scam Check looks for the tricks used in Indian scam messages: fake bank and government links, UPI "receive money" requests, foreign WhatsApp numbers, "digital arrest" threats and pressure to act now. Links are never opened.</p>
+    </section>
+
+    <section id="checker" class="wrap grid-2" aria-label="Message checker">
+      <div class="card">
+        <label for="message" class="field-label">Message to check</label>
+        <textarea id="message" rows="9" maxlength="4000" placeholder="Paste the SMS, WhatsApp or email text here"></textarea>
+        <div class="row-between">
+          <span id="message-count" class="muted">0 / 4000</span>
+          <span id="message-error" class="error" role="alert" hidden></span>
+        </div>
+        <div class="actions">
+          <button id="check-button" type="button" class="primary">Check message</button>
+          <button id="clear-button" type="button" class="secondary">Clear</button>
+        </div>
+        <p class="muted small">Try an example (all invented):</p>
+        <div id="sample-list" class="chips"></div>
+      </div>
+
+      <div class="card report-card" aria-live="polite">
+        <p id="report-empty" class="empty">Your result shows here: a verdict, each warning sign with the words that triggered it, and what to do next.</p>
+        <div id="report" hidden>
+          <div id="verdict" class="verdict" tabindex="-1">
+            <h2 id="verdict-label">Result</h2>
+            <span id="verdict-score" class="score"></span>
+            <p id="verdict-summary"></p>
+          </div>
+          <h3>Warning signs</h3>
+          <ul id="signal-list" class="signals"></ul>
+          <h3>What we found in the message</h3>
+          <ul id="found-list" class="found"></ul>
+          <h3>What to do now</h3>
+          <ol id="advice-list" class="advice"></ol>
+          <h3>Where to report it</h3>
+          <ul id="channel-list" class="channels"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="report-guide" class="wrap">
+      <h2>Where to report, and when</h2>
+      <p class="muted">Official Indian services. Lost money? Call <strong>1930</strong> first: the sooner it is reported, the better the chance the money can be held.</p>
+      <ul id="guide-list" class="channels guide"></ul>
+    </section>
+
+    <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Scam Check assistant</h2>
+      <p>Paste a message into the chat, ask why something is a red flag, or ask where to report it. If you have already paid or shared details, it can ask the Scam Recovery site for your first steps, after you agree.</p>
+      <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below, using your own key. This site has no server and stores nothing.</p>
+      <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Scam Check is an open agentic website: its agents are published in <a href="agent-manifest.json">agent-manifest.json</a> and <a href="scam_check.network.json">scam_check.network.json</a>, and other agentic sites can call them. Partner site: <a id="footer-partner" href="#">Scam Recovery</a>.</p>
+      <p class="small muted">General guidance, not legal advice. Automatic checks can miss new scams and can flag real messages; always verify through the organisation's official app or number. Example messages are invented. MIT licensed.</p>
+    </div>
+  </footer>
+</body>
+</html>

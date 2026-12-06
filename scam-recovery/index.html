@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scam Recovery - what to do after a scam, in order</title>
+  <meta name="description" content="Lost money or shared an OTP? Get an ordered recovery checklist for India: 1930, your bank, cybercrime.gov.in, Sanchar Saathi, Aadhaar lock and more, plus a ready complaint draft. An open agentic website.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">
+        <img src="favicon.svg" alt="" width="36" height="36">
+        <span>Scam Recovery</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#situation">What happened</a>
+        <a href="#plan-section">My plan</a>
+        <a href="#notes">Complaint notes</a>
+        <a href="#assistant">Ask the assistant</a>
+        <a id="partner-link" href="#">Check a message</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="emergency">Lost money? Call <strong>1930</strong> and your bank now, then come back.</p>
+      <h1>Been scammed? Do these steps, in this order.</h1>
+      <p class="lead">Tick what happened and when. You get a checklist of official Indian steps, ordered by what matters first, and a complaint draft for cybercrime.gov.in. Your case stays in this browser only.</p>
+    </section>
+
+    <section id="situation" class="wrap grid-2">
+      <div class="card">
+        <h2>What happened?</h2>
+        <p class="muted small">Tick everything that applies.</p>
+        <div id="incident-list" class="choices" role="group" aria-label="What happened"></div>
+        <label for="when" class="field-label spaced">When did it happen?</label>
+        <select id="when"></select>
+        <p id="build-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button id="build-button" type="button" class="primary">Build my plan</button>
+          <button id="reset-button" type="button" class="secondary">Start over</button>
+        </div>
+      </div>
+
+      <div id="plan-section" class="card" aria-live="polite">
+        <h2 id="plan-heading" tabindex="-1">My recovery plan</h2>
+        <p id="plan-empty" class="empty">Your plan shows here once you choose what happened.</p>
+        <div id="plan" hidden>
+          <p id="urgent-note" class="urgent"></p>
+          <div class="progress" aria-hidden="true"><div id="progress-bar" class="progress-bar"></div></div>
+          <p id="progress-text" class="muted small"></p>
+          <div id="phase-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes" class="wrap grid-2">
+      <div class="card">
+        <h2>Complaint notes</h2>
+        <p class="muted small">Fill in what you know. It builds the text for your complaint at cybercrime.gov.in. Stays in this browser.</p>
+        <label class="field-label" for="note-when">When it happened</label>
+        <input id="note-when" type="text" maxlength="80" placeholder="e.g. 6 Dec 2026, around 3:40 pm">
+        <label class="field-label" for="note-amount">Amount lost</label>
+        <input id="note-amount" type="text" maxlength="80" placeholder="e.g. Rs 2,000, or none">
+        <label class="field-label" for="note-ids">Transaction / reference IDs (UTR)</label>
+        <input id="note-ids" type="text" maxlength="300" placeholder="From the bank SMS or payment app">
+        <label class="field-label" for="note-contact">Fraudster's number, UPI ID or link</label>
+        <input id="note-contact" type="text" maxlength="300" placeholder="As shown in the message">
+        <label class="field-label" for="note-summary">What happened</label>
+        <textarea id="note-summary" rows="5" maxlength="2000" placeholder="How they contacted you, what they said, what you did"></textarea>
+      </div>
+      <div class="card">
+        <h2>Complaint draft</h2>
+        <pre id="complaint-text" class="complaint"></pre>
+        <div class="actions">
+          <button id="copy-button" type="button" class="primary">Copy complaint text</button>
+        </div>
+        <p id="copy-status" class="muted small" role="status"></p>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Scam Recovery assistant</h2>
+      <p>Tell it what happened in your own words. It builds your plan, ticks steps as you finish them, helps write your complaint, and can ask the Scam Check site to check the message you got, after you agree.</p>
+      <p class="assistant-note">Your messages and this page's data, including your notes, go to the AI provider you choose in the settings below, using your own key. Leave out your bank account number, card number and OTPs: the complaint draft does not need them.</p>
+      <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Scam Recovery is an open agentic website: its agents are published in <a href="agent-manifest.json">agent-manifest.json</a> and <a href="scam_recovery.network.json">scam_recovery.network.json</a>, and other agentic sites can call them. Partner site: <a id="footer-partner" href="#">Scam Check</a>.</p>
+      <p class="small muted">General guidance for India, not legal advice. Use each service's official website or number, never one from a message or a search ad. MIT licensed.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "brand": "Scam Check Assistant",
+  "networks": [
+    {
+      "name": "scam_check",
+      "front_man": "scam_check_desk",
+      "hocon": "./scam_check.network.json",
+      "description": "Paste a suspicious SMS, WhatsApp or email message and I will point out the red flags and tell you where to report it.",
+      "tags": [
+        "agentified-website",
+        "scam-detection",
+        "cyber-safety",
+        "india",
+        "phishing",
+        "upi-fraud"
+      ],
+      "sample_queries": [
+        "Is this a scam? 'Your electricity will be disconnected tonight at 9:30pm. Call our officer at 9876501234 immediately.'",
+        "Why is a link like sbi-yono-kyc.top dangerous if it has SBI in it?",
+        "Check this message on the page: 'Earn Rs 3000 per day liking YouTube videos. WhatsApp our HR on +84 912 345 678.'",
+        "Where do I report a fake KYC SMS if I did not lose any money?",
+        "I already paid Rs 2,000 to a fake courier link an hour ago. What do I do first?",
+        "Can you find out who owns the number 9876501234?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the Scam Recovery site in allowed_peers only after the visitor agrees on a consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "scam_check",
+    "front_man": "scam_check_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "scam_check",
+        "front_man": "scam_check_desk",
+        "aliases": [
+          "scam_check",
+          "scam_check_desk"
+        ],
+        "url": "scam_check"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_page_state",
+      "check_message",
+      "get_reporting_guide",
+      "show_on_page"
+    ]
+  }
+}

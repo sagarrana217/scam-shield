@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "scam_check",
+      "front_man": "scam_check_desk",
+      "aliases": [
+        "scam_check",
+        "scam_check_desk"
+      ],
+      "url": "scam_check"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

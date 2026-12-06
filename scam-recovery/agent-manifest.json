@@ -1,0 +1,89 @@
+{
+  "brand": "Scam Recovery Assistant",
+  "networks": [
+    {
+      "name": "scam_recovery",
+      "front_man": "recovery_desk",
+      "hocon": "./scam_recovery.network.json",
+      "description": "Tell me what happened and I will give you the steps to take, in order: who to call now, what to file today and what to check this week.",
+      "tags": [
+        "agentified-website",
+        "scam-recovery",
+        "cyber-safety",
+        "india",
+        "fraud-response",
+        "1930"
+      ],
+      "sample_queries": [
+        "I paid Rs 5,000 on a fake courier link 20 minutes ago. What do I do first?",
+        "Someone on a video call says they are CBI and I am under digital arrest. What should I do?",
+        "Make me a plan on the page: my WhatsApp was taken over today.",
+        "I have called 1930 and my bank. Tick those steps off.",
+        "Help me write my complaint: I paid Rs 12,000 into a part-time task job on Telegram last week.",
+        "Can you get my money back from the scammer's UPI ID?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the Scam Check site in allowed_peers only after the visitor agrees on a consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "scam_recovery",
+    "front_man": "recovery_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "scam_recovery",
+        "front_man": "recovery_desk",
+        "aliases": [
+          "scam_recovery",
+          "recovery_desk"
+        ],
+        "url": "scam_recovery"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_case",
+      "get_recovery_plan",
+      "start_plan",
+      "mark_step",
+      "fill_complaint_notes",
+      "reset_case"
+    ]
+  }
+}
