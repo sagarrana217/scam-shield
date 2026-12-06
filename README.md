@@ -100,7 +100,10 @@ Open http://127.0.0.1:8080/ (Scam Check) and http://localhost:8081/ (Scam Recove
 pages work without a key. To use the assistant, open **⚙ AI model settings** under the
 chat and connect a provider: **Connect with Otari** or **Connect with OpenRouter**, or
 paste a key from a provider in the list (Google AI Studio and Groq have free tiers).
-Pick a model that can call tools. On `127.0.0.1` and `localhost` the runtime also keeps
+Pick a model that can call tools. Free OpenRouter models are sometimes rate-limited
+(HTTP 429). If that happens, enter another free model that supports tools under
+**Advanced settings → Model**, such as `nvidia/nemotron-3.5-super-vl:free` (tested
+2026-12-07), then **Save setup** and **Save and start**. On `127.0.0.1` and `localhost` the runtime also keeps
 the key in a cookie that other local pages can read, so use a key with a low spending
 limit. When you are done, select **Delete setup** under **Advanced settings** and close
 the tab.
