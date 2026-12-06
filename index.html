@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scam Shield - two linked open agentic websites</title>
+  <link rel="icon" href="scam-check/favicon.svg" type="image/svg+xml">
+  <style>
+    body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #111827; background: #fff; }
+    main { max-width: 860px; margin: 0 auto; padding: 48px 20px; }
+    h1 { font-size: 2.4rem; margin: 0 0 8px; letter-spacing: -.02em; }
+    .lead { color: #4b5563; font-size: 1.15rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+    a.card { display: block; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px; text-decoration: none; color: inherit; }
+    a.card:hover { border-color: #1d4ed8; }
+    a.card h2 { margin: 0 0 6px; }
+    .check h2 { color: #1d4ed8; } .recover h2 { color: #0f766e; }
+    footer { margin-top: 36px; color: #4b5563; font-size: .92rem; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Scam Shield</h1>
+    <p class="lead">Two linked open agentic websites against scams in India. Their AI agents run in your browser on your own key, and call each other after you agree.</p>
+    <div class="grid">
+      <a class="card check" id="check-link" href="scam-check/">
+        <h2>Scam Check</h2>
+        <p>Paste a suspicious SMS, WhatsApp or email message and see every red flag, what to do, and where to report it.</p>
+      </a>
+      <a class="card recover" id="recovery-link" href="scam-recovery/">
+        <h2>Scam Recovery</h2>
+        <p>Already paid or shared an OTP? Get the steps in order, starting with what matters most right now, and a complaint draft.</p>
+      </a>
+    </div>
+    <footer>Open source (MIT): <a href="https://github.com/sagarrana217/scam-shield">github.com/sagarrana217/scam-shield</a>. General guidance for India, not legal advice.</footer>
+  </main>
+</body>
+</html>

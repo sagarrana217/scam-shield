@@ -1,0 +1,5 @@
+# Netlify hosts the Scam Recovery site from this repository (GitHub Pages hosts Scam Check).
+[build]
+  base = "scam-recovery"
+  publish = "."
+  command = ""
