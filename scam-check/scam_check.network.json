@@ -18,7 +18,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8081/scam_recovery": "Scam Recovery"
+    "https://scam-recovery-india.netlify.app/scam_recovery": "Scam Recovery"
   },
   "commondefs": {
     "replacement_strings": {
@@ -49,7 +49,7 @@
       "instructions": "\nYou are the assistant on the {site_name} website. You help people in India judge suspicious SMS, WhatsApp, email messages and call scripts: the verdict, each red flag in plain words, what to do next and where to report.\n{grounding_rules}\nHow to work:\n- Whenever the visitor shares a message, link or call script, run the site's checker on it before you give any view. Give the verdict and score, then the top warning signs with the exact words that triggered them, then what to do. If nothing matched, say no common signs were found, never that it is safe.\n- For where and how to report, or what evidence to keep, ask report_guide and say what happened and whether money or details were lost.\n- If the visitor already paid, shared an OTP, PIN or card number, installed an app or lost an account, tell them first to call 1930 and their bank now. Then ask scam_recovery for the first steps for that kind of incident and how long ago it happened, with no amounts, numbers or IDs.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "report_guide",
-        "http://localhost:8081/scam_recovery"
+        "https://scam-recovery-india.netlify.app/scam_recovery"
       ]
     },
     {

@@ -39,7 +39,7 @@
     # The name the consent card shows for each partner network, keyed by the exact URL
     # in the calling agent's "tools".
     "link_labels": {
-        "http://localhost:8081/scam_recovery": "Scam Recovery"
+        "https://scam-recovery-india.netlify.app/scam_recovery": "Scam Recovery"
     },
 
     "commondefs": {
@@ -113,7 +113,7 @@ How to work:
 {cruse_rules}
 """,
             # The specialist, and the partner's exact network URL, as in link_labels.
-            "tools": ["report_guide", "http://localhost:8081/scam_recovery"]
+            "tools": ["report_guide", "https://scam-recovery-india.netlify.app/scam_recovery"]
         },
         # Specialist: the reporting guide is separate knowledge the checker turns do not need.
         {

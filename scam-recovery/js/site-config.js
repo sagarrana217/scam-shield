@@ -8,6 +8,6 @@ export class SiteConfig {
   /** The Scam Check site, which this site's assistant may ask after the visitor agrees. */
   static PARTNER = {
     name: "Scam Check",
-    page: "http://127.0.0.1:8080/",
+    page: "https://sagarrana217.github.io/scam-shield/scam-check/",
   };
 }

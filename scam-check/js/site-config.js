@@ -8,6 +8,6 @@ export class SiteConfig {
   /** The Scam Recovery site, which this site's assistant may ask after the visitor agrees. */
   static PARTNER = {
     name: "Scam Recovery",
-    page: "http://localhost:8081/",
+    page: "https://scam-recovery-india.netlify.app/",
   };
 }

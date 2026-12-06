@@ -5,6 +5,9 @@ use the visitor's own AI key, and call each other across origins under the
 [Open Agentic Web MVP specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)
 (Profile 0.3).
 
+**Live:** [Scam Check](https://sagarrana217.github.io/scam-shield/scam-check/) (GitHub Pages) ·
+[Scam Recovery](https://scam-recovery-india.netlify.app/) (Netlify), two different origins.
+
 | Site | What a visitor does there | Network | Agents |
 | --- | --- | --- | --- |
 | **Scam Check** (`scam-check/`) | Pastes a suspicious SMS, WhatsApp or email message and sees each red flag: look-alike bank and government links, UPI "receive money" tricks, foreign numbers, "digital arrest" scripts and pressure tactics. Gets advice on what to do and where to report it. | `scam_check` | `scam_check_desk` (front), `report_guide` |
@@ -74,7 +77,14 @@ a message are never opened.
 
 ## Run it on your computer (Windows)
 
-You need Node.js 22 or newer. Open PowerShell in this folder, then start each site in its
+You need Node.js 22 or newer. The repository points the sites at their hosted
+addresses, so first switch them to the local ones (switch back before pushing):
+
+```powershell
+node tools\set-origins.mjs --local
+```
+
+Open PowerShell in this folder, then start each site in its
 own window. The two sites use two different host names, `127.0.0.1` and `localhost`, so
 the browser treats them as two origins, as two real websites would be.
 
@@ -160,7 +170,15 @@ node tools\set-origins.mjs --check https://<scam-check-host>/<path>/ --recovery 
 
 `node tools\set-origins.mjs --local` switches back to the local addresses.
 
-Network URLs: `<scam-check base>/scam_check` and `<scam-recovery base>/scam_recovery`.
+The hosted sites use:
+
+```powershell
+node tools\set-origins.mjs --check https://sagarrana217.github.io/scam-shield/scam-check/ --recovery https://scam-recovery-india.netlify.app/
+```
+
+Network URLs: `https://sagarrana217.github.io/scam-shield/scam-check/scam_check` and
+`https://scam-recovery-india.netlify.app/scam_recovery`. Scam Recovery is deployed to
+Netlify from the `scam-recovery` folder (`netlify.toml`, and `_headers` for CORS).
 
 ## Privacy and limits
 

@@ -39,7 +39,7 @@
     # The name the consent card shows for each partner network, keyed by the exact URL
     # in the calling agent's "tools".
     "link_labels": {
-        "http://127.0.0.1:8080/scam_check": "Scam Check"
+        "https://sagarrana217.github.io/scam-shield/scam-check/scam_check": "Scam Check"
     },
 
     "commondefs": {
@@ -108,12 +108,12 @@ You are the assistant on the {site_name} website. You help people in India who h
 How to work:
 - Be calm and short. If money moved in the last day, say first: call 1930 and your bank now. Then read the site's playbook for what happened and give the steps in its order, with their links. Ask how long ago it happened if they have not said.
 - To write or improve the complaint's "What happened" text, ask complaint_writer with every fact the visitor gave.
-- If the visitor wants a message they received checked, ask scam_check to check it: send the message text only, leaving out the visitor's own name, account or card numbers and codes.
+- If the visitor wants a message they received checked, ask scam_shield_scam_check_scam_check to check it: send the message text only, leaving out the visitor's own name, account or card numbers and codes.
 {partner_rules}
 {cruse_rules}
 """,
             # The specialist, and the partner's exact network URL, as in link_labels.
-            "tools": ["complaint_writer", "http://127.0.0.1:8080/scam_check"]
+            "tools": ["complaint_writer", "https://sagarrana217.github.io/scam-shield/scam-check/scam_check"]
         },
         # Specialist: drafting the complaint is a separate workflow with its own rules.
         {
