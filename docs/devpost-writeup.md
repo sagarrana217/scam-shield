@@ -4,6 +4,16 @@
 tells you what to do, in order, if you have already been scammed. Each one's agents can
 call the other's, and any other site can call them too.
 
+## How it follows the Open Agentic Web specification (MVP Profile 0.3)
+
+- **Published network:** each site serves `agent-manifest.json` (name, front_man, hocon, closed peer_policy, allowed_peers) and a resolved, data-only Neuro SAN network as JSON (`scam_check.network.json`, `scam_recovery.network.json`), plus `links.json`, `agent-mcp.json` and `.well-known/` discovery files, all with CORS.
+- **Two-agent networks:** `scam_check_desk` with `report_guide`, and `recovery_desk` with `complaint_writer`.
+- **Browser runtime:** the challenge's browser runtime (nsdeploy, via the agentify-website skill), unchanged, runs every agent in the visitor's browser. There is no server.
+- **Pluggable inference / BYOK:** visitors use their own provider (OpenRouter, Otari or any OpenAI-compatible router). The key stays in their browser and goes only to that router, never to the partner site.
+- **Grounded site actions:** 4 on Scam Check and 6 on Scam Recovery. Each is a read, a write or an irreversible action; clearing a case opens a browser confirmation.
+- **Peer linking with consent:** each network lists the other site's network URL. The runtime shows a consent card naming the origin and the request before any contact. The partner's network runs locally on the caller's model and gets only the reads its own bridge shares; nothing from the visitor's private context goes with it.
+- **Callable by any site:** both bridges share their reads with "*", so other agentic sites can use the checker, the reporting guide and the recovery playbook.
+
 ## Inspiration
 
 Most cyber fraud in India starts with a message: a "KYC pending, account blocked" SMS, a
