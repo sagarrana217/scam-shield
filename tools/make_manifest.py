@@ -23,6 +23,8 @@ m['allowed_peers'] = cfg['peers']
 m['peer_policy']['note'] = cfg['peer_note']
 m['theme']['primary'] = cfg['primary']
 m['actions']['agentTools'] = cfg['tools']
-json.dump(m, open(os.path.join(site, 'agent-manifest.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
-json.dump({"version": 1, "networks": {network: {}}}, open(os.path.join(site, 'links.json'), 'w'), indent=2)
+json.dump(m, open(os.path.join(site, 'agent-manifest.json'), 'w', encoding='utf-8', newline='
+'), indent=2, ensure_ascii=False)
+json.dump({"version": 1, "networks": {network: {}}}, open(os.path.join(site, 'links.json'), 'w', newline='
+'), indent=2)
 print(len(queries), 'sample queries')
