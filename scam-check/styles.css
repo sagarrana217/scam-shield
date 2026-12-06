@@ -183,3 +183,5 @@ body > dialog button { margin-right: 8px; }
 .assistant-note { color: var(--muted); font-size: .92rem; }
 #assistant-status { font-weight: 600; color: var(--brand-dark); }
 #agent-app { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #fff; }
+section[id], #verdict, #plan-heading { scroll-margin-top: 84px; }
+@media (max-width: 600px) { .site-header { position: static; } nav { gap: 10px; } nav a { font-size: .85rem; } .hero { padding-top: 24px; } }
